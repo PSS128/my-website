@@ -5,177 +5,332 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Pramukh</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <header class="nav">
-    <div class="logo"><a href="index.html">Pramukh</a></div>
-    <nav>
+<body class="projects-page">
+  <header class="projects-heading">
+    <a class="projects-signature" href="index.html">
+      <svg viewBox="0 0 64 64" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M32 1Q35 29 61 32Q35 35 32 63Q29 35 3 32Q29 29 32 1ZM32 16Q35 29 46 32Q35 35 32 48Q29 35 18 32Q29 29 32 16Z"/>
+      </svg>
+      Pramukh
+    </a>
+    <h1>Projects</h1>
+    <p class="section-intro">My data and research projects</p>
+    <nav aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
+      <a href="projects.html" aria-current="page">Projects</a>
       <a href="resume.html">Resume</a>
       <a href="tennis.html">Tennis</a>
       <a href="https://medium.com/@pramukhshankar28" target="_blank" rel="noopener">Writing</a>
     </nav>
   </header>
 
-  <main class="content">
-    <h1>Projects</h1>
-    <p class="section-intro">A selection of data and research projects.</p>
+  <main>
+    <div class="project-grid">
+      <article class="project" data-title="Greenpoint Microhub Explorer" data-tags="GIS &middot; ArcGIS StoryMaps"
+               data-question="What would change if cargo bikes and handcarts delivered 6,300 parcels a day in Greenpoint?">
+        <h2 class="project-header">
+          <button class="project-open" type="button" aria-haspopup="dialog" disabled>
+            <span class="project-thumb">
+              <img src="project%20images/greenpoint_roadside_activity.jpg" alt="Greenpoint hexagon map of change in roadside activity (side friction) score around the proposed microhub" class="project-img" />
+            </span>
+            <span class="project-caption">
+              <span class="project-tags">Urban planning · GIS</span>
+              Greenpoint Microhub
+            </span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </button>
+        </h2>
+        <div class="project-description">
+          <p>
+            An interactive tool to estimate the impacts of NYC DOT's proposed last-mile delivery
+            microhub under the BQE in Greenpoint, Brooklyn. Under the proposal, trucks unload
+            packages at the hub for final delivery by handcart or cargo bike.
+          </p>
+          <p>
+            Using NYC parcel, street network, air quality, and crash data, the project models how
+            shifting roughly 6,300 parcels a day off trucks would change truck trips, truck miles,
+            and PM2.5, NOx, and CO2 emissions. It also maps where truck activity would rise near the
+            hub and fall elsewhere in the neighborhood.
+          </p>
+        </div>
+        <div class="project-links">
+          <a href="https://ethancfung5.github.io/greenpoint/" class="project-link" target="_blank" rel="noopener">View website &rarr;</a>
+          <a href="https://storymaps.arcgis.com/stories/2913ed244c384d4598262758241bb8df" class="project-link" target="_blank" rel="noopener">View StoryMap &rarr;</a>
+          <a href="https://github.com/PSS128/greenpoint-microhub-analysis" class="project-link" target="_blank" rel="noopener">View GitHub &rarr;</a>
+        </div>
+      </article>
 
-    <div class="project">
-      <div class="project-header">
-        <h2>County Health Dashboard</h2>
-        <span class="project-tags">Python &middot; Public Health</span>
-      </div>
-      <p>
-        Built an interactive dashboard combining air quality indices, PFAS exposure levels,
-        and public health indicators across U.S. counties. The goal was to surface
-        environmental-health correlations in a format accessible to researchers and
-        policymakers.
-      </p>
-      <a href="https://pss128.shinyapps.io/County_Health_Dashboard/" class="project-link" target="_blank" rel="noopener">View dashboard &rarr;</a>
-      <a href="https://medium.com/@pramukhshankar28/measuring-health-by-county-in-the-united-states-6b443791214f" class="project-link" target="_blank" rel="noopener">Read on Medium →</a>
+      <article class="project" data-title="County Health Dashboard" data-tags="Python &middot; Public Health"
+               data-question="How do air quality and PFAS exposure vary alongside county health indicators?">
+        <h2 class="project-header">
+          <button class="project-open" type="button" aria-haspopup="dialog" disabled>
+            <span class="project-thumb">
+              <svg class="project-art" viewBox="0 0 210 110" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="105" cy="56" r="44"/><circle cx="105" cy="56" r="37" opacity=".36"/>
+                <path opacity=".48" d="M64 40h82M66 72h78M90 17v78M105 12v88M120 17v78" stroke-dasharray="2 4"/>
+                <path stroke-width="2" d="M17 59h45l12-12 9 12h10l9-32 11 56 9-24h12l7-7 8 7h44"/>
+                <circle cx="17" cy="59" r="3"/><circle cx="193" cy="59" r="3"/>
+              </svg>
+            </span>
+            <span class="project-caption">
+              <span class="project-tags">Public health · Python</span>
+              County Health Dashboard
+            </span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </button>
+        </h2>
+        <div class="project-description">
+          <p>
+            Built an interactive dashboard combining air quality indices, PFAS exposure levels,
+            and public health indicators across U.S. counties. My goal was to create the
+            framework for an easy-to-understand dashboard for environmental-health correlations.
+          </p>
+        </div>
+        <div class="project-links">
+          <a href="https://pss128.shinyapps.io/County_Health_Dashboard/" class="project-link" target="_blank" rel="noopener">View dashboard &rarr;</a>
+          <a href="https://medium.com/@pramukhshankar28/measuring-health-by-county-in-the-united-states-6b443791214f" class="project-link" target="_blank" rel="noopener">Read on Medium →</a>
+        </div>
+      </article>
+
+      <article class="project" data-title="Run4Office with NationBuilder" data-tags="NationBuilder &middot; Civic Tech &middot; Local Government"
+               data-question="How can residents find out which local offices are up for election?">
+        <h2 class="project-header">
+          <button class="project-open" type="button" aria-haspopup="dialog" disabled>
+            <span class="project-thumb">
+              <img src="project%20images/Run4Office_pic.png" alt="Run4Office with NationBuilder preview" class="project-img" />
+            </span>
+            <span class="project-caption">
+              <span class="project-tags">Civic technology · NationBuilder</span>
+              Run4Office
+            </span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </button>
+        </h2>
+        <div class="project-description">
+          <p>
+            Built a civic information platform that aggregates open election positions by county,
+            helping communities and local governments make local office opportunities easier to
+            discover and act on.
+          </p>
+        </div>
+        <div class="project-links">
+          <a href="project%20images/Poster.pdf" class="project-link" target="_blank" rel="noopener">View project &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project" data-title="Environmental Exposure &amp; Cancer Risk" data-tags="R &middot; SQL &middot; Epidemiology"
+               data-question="How does exposure to environmental contaminants relate to cancer rates across counties?">
+        <h2 class="project-header">
+          <button class="project-open" type="button" aria-haspopup="dialog" disabled>
+            <span class="project-thumb">
+              <svg class="project-art" viewBox="0 0 210 110" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="105" cy="56" r="44" stroke-dasharray="2 5"/>
+                <g transform="rotate(-32 105 55)">
+                  <path stroke-width="2" d="M37 33C71 33 71 77 105 77S139 33 173 33M37 77C71 77 71 33 105 33S139 77 173 77"/>
+                  <path opacity=".8" d="M45 34v42m10-38v34m10-25v16m12-16v16m10-25v34m9-38v42m9-43v44m9-43v42m9-38v34m10-25v16m12-16v16m10-25v34m10-38v42"/>
+                </g>
+                <circle cx="43" cy="34" r="6"/><circle cx="26" cy="20" r="3"/><path d="M29 22l9 8"/>
+              </svg>
+            </span>
+            <span class="project-caption">
+              <span class="project-tags">Epidemiology · R &amp; SQL</span>
+              Exposure &amp; Cancer Risk
+            </span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </button>
+        </h2>
+        <div class="project-description">
+          <p>
+            Analyzed relationships between environmental contaminant exposure data and
+            cancer incidence rates at the county level. Combined EPA, CDC, and SEER datasets
+            to model risk factors while controlling for demographic and socioeconomic variables.
+          </p>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/PSS128/Cancer-Rates" class="project-link" target="_blank" rel="noopener">View GitHub &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project" data-title="Differential Demographics Effect (DDE)" data-tags="AIBRT &middot; Behavioral Research"
+               data-question="Can the same message influence two groups differently?">
+        <h2 class="project-header">
+          <button class="project-open" type="button" aria-haspopup="dialog" disabled>
+            <span class="project-thumb">
+              <img src="project%20images/epstein-dde-preview.png" alt="Epstein et al. Differential Demographics Effect paper preview" class="project-img" />
+            </span>
+            <span class="project-caption">
+              <span class="project-tags">Behavioral research · AIBRT</span>
+              Online Influence (DDE)
+            </span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </button>
+        </h2>
+        <div class="project-description">
+          <p>
+            The paper introduces the Differential Demographics Effect (DDE),
+            a form of online influence in which the same content can produce predictable
+            differences across demographic groups when response patterns and population
+            proportions are known.
+          </p>
+          <p>
+            The analysis highlights why this kind of influence can be difficult to detect:
+            because every group receives identical content, the resulting demographic
+            margin can remain invisible to users and hard for authorities to trace.
+          </p>
+        </div>
+        <div class="project-links">
+          <a href="project%20images/EPSTEIN_et_al_2024-DDE-Differential_Demographics-WPA%20-%20Copy.pdf" class="project-link" target="_blank" rel="noopener">View Epstein et al. PDF &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project" data-title="Classifying Tennis Player Styles" data-tags="Python &middot; k-means &middot; DBSCAN &middot; Render"
+               data-question="What separates a first-strike player from a grinder?">
+        <h2 class="project-header">
+          <button class="project-open" type="button" aria-haspopup="dialog" disabled>
+            <span class="project-thumb">
+              <img src="project%20images/tennis_player_styles.png" alt="Tennis Style Analytics player search" class="project-img" />
+            </span>
+            <span class="project-caption">
+              <span class="project-tags">Tennis · Python</span>
+              Tennis Playing Styles
+            </span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </button>
+        </h2>
+        <div class="project-description">
+          <p>
+            An interactive web app that scrapes pro tennis match data from Tennis Abstract and
+            classifies each player's style across three dimensions: rally length, shot frequency,
+            and winner types. Players are benchmarked against tour averages in real time.
+          </p>
+          <p>
+            <strong>Rally length</strong> — players with shorter average points are labeled
+            <em>First-Strike</em> (aggressive, looks to finish early); longer points earn the
+            <em>Grinder</em> label (patient, comfortable in extended rallies).
+          </p>
+          <p>
+            <strong>Shot frequency</strong> — players are labeled <em>Likes to hit Forehand</em>,
+            <em>Likes to hit Backhand</em>, or <em>Likes to hit Groundstrokes</em> based on their
+            forehand/backhand split relative to the tour average.
+          </p>
+          <p>
+            <strong>Shot variety &amp; net play</strong> — players above the tour average in slices,
+            dropshots, or lobs earn the <em>Variety</em> tag; those who approach the net more than
+            average are labeled <em>Likes to go to net</em>.
+          </p>
+          <p class="project-finding">
+            Data sourced from the Tennis Abstract match charting project.
+          </p>
+        </div>
+        <div class="project-links">
+          <a href="https://evaluating-tennis-styles.onrender.com/" class="project-link" target="_blank" rel="noopener">View app →</a>
+        </div>
+      </article>
+
+      <article class="project" data-title="Pok&eacute;mon Type Prediction &amp; Analysis" data-tags="Python &middot; scikit-learn &middot; Tableau &middot; Kaggle"
+               data-question="Can you predict a Pokémon’s type from its attributes?">
+        <h2 class="project-header">
+          <button class="project-open" type="button" aria-haspopup="dialog" disabled>
+            <span class="project-thumb">
+              <img src="project%20images/pokemon-go-logo-wood-background-new-augmented-reality-game-lets-you-walk-real-world-to-catch-monsters-74496934.jpg" alt="Poké Ball painted on wood" class="project-img" />
+            </span>
+            <span class="project-caption">
+              <span class="project-tags">Machine learning · Tableau</span>
+              Pokémon Types
+            </span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </button>
+        </h2>
+        <div class="project-description">
+          <p>
+            Two complementary analyses combined into one project. The prediction model trained
+            Random Forest, Decision Tree, LDA, and KNN classifiers on 800+ Pok&eacute;mon entries
+            with 20+ attributes, achieving a ROC AUC of 0.69 and 28.2% accuracy — 5× above the
+            random baseline.
+          </p>
+          <p>
+            The type analysis introduces two scoring metrics visualized in an interactive Tableau
+            dashboard:
+          </p>
+          <p>
+            <strong>Cumulative Defense score</strong> — sum of all damage multipliers received by
+            a type combination (1 = neutral, 2 = super-effective, 4 = double super-effective,
+            0.5 = resist, 0.25 = double resist, 0 = immune). A <em>lower</em> score is better,
+            indicating more resistances and immunities.
+          </p>
+          <p>
+            <strong>Cumulative Coverage score</strong> — sum of the highest damage a type combination
+            can deal against each individual type. A <em>higher</em> score is better, meaning the
+            combination hits more types for super-effective damage.
+          </p>
+        </div>
+        <div class="project-links">
+          <a href="https://public.tableau.com/views/PokemonTypeAnalysisProject/Dashboard1?:language=en-US&:display_count=n&:origin=viz_share_link" class="project-link" target="_blank" rel="noopener">View Tableau dashboard →</a>
+          <a href="project%20images/Pokemon_Type_Prediction_Model.html" class="project-link" target="_blank" rel="noopener">View prediction model →</a>
+        </div>
+      </article>
+
+      <article class="project" data-title="How Can We Measure Nadal's Dominance at Wimbledon?" data-tags="R &middot; Statistics &middot; Tennis"
+               data-question="What do match statistics reveal about Nadal’s changing game on grass?">
+        <h2 class="project-header">
+          <button class="project-open" type="button" aria-haspopup="dialog" disabled>
+            <span class="project-thumb">
+              <svg class="project-art" viewBox="0 0 210 110" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M80 16h50c0 32-11 44-25 44S80 48 80 16zm0 8H64q0 25 26 29m40-29h16q0 25-26 29m-18 7v13c0 8-5 10-12 13h30c-8-3-12-5-12-13V60M87 86h36v9H87zm-21 9h78"/>
+                <path d="m102 27 3-4 3 4-3 11ZM50 78Q26 67 29 35m16 41-13-2 6-7m-1-4-13-4 8-6m-2-2-9-10 9 1m130 36q24-11 21-43m-16 41 13-2-6-7m1-4 13-4-8-6m2-2 9-10-9 1"/>
+              </svg>
+            </span>
+            <span class="project-caption">
+              <span class="project-tags">Tennis · R</span>
+              Nadal at Wimbledon
+            </span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </button>
+        </h2>
+        <div class="project-description">
+          <p>
+            A statistical analysis of Rafael Nadal's performance at Wimbledon, exploring what
+            metrics best capture his dominance on grass. The project examines win rates, match
+            statistics, and opponent-adjusted performance across his Wimbledon career to further analyze
+            his performance and see how his playing style has evolved.
+          </p>
+        </div>
+        <div class="project-links">
+          <a href="project%20images/Tennis%20Presentation%20Poster.pdf" class="project-link" target="_blank" rel="noopener">View poster →</a>
+        </div>
+      </article>
     </div>
-
-    <div class="project">
-      <div class="project-header">
-        <h2>Colorado Latino Presence Analysis</h2>
-        <span class="project-tags">R &middot; ACS &middot; Census Data</span>
-      </div>
-      <p>
-        Used American Community Survey and decennial census workflows to study demographic,
-        economic, and household patterns across Colorado counties. Focused on shifts in
-        population distribution, income, and labor force participation over a 20-year window.
-      </p>
-    </div>
-
-    <div class="project">
-      <img src="project%20images/Run4Office_pic.png" alt="Run4Office with NationBuilder preview" class="project-img" />
-      <div class="project-header">
-        <h2>Run4Office with NationBuilder</h2>
-        <span class="project-tags">NationBuilder &middot; Civic Tech &middot; Local Government</span>
-      </div>
-      <p>
-        Built a civic information platform that aggregates open election positions by county,
-        helping communities and local governments make local office opportunities easier to
-        discover and act on.
-      </p>
-      <a href="project%20images/Poster.pdf" class="project-link" target="_blank" rel="noopener">View project &rarr;</a>
-    </div>
-
-    <div class="project">
-      <div class="project-header">
-        <h2>Environmental Exposure &amp; Cancer Risk</h2>
-        <span class="project-tags">R &middot; SQL &middot; Epidemiology</span>
-      </div>
-      <p>
-        Analyzed relationships between environmental contaminant exposure data and
-        cancer incidence rates at the county level. Combined EPA, CDC, and SEER datasets
-        to model risk factors while controlling for demographic and socioeconomic variables.
-      </p>
-      <a href="https://github.com/PSS128/Cancer-Rates" class="project-link" target="_blank" rel="noopener">View GitHub &rarr;</a>
-    </div>
-
-    <div class="project">
-      <img src="project%20images/epstein-dde-preview.png" alt="Epstein et al. Differential Demographics Effect paper preview" class="project-img project-img-document" />
-      <div class="project-header">
-        <h2>Differential Demographics Effect (DDE)</h2>
-        <span class="project-tags">AIBRT &middot; Behavioral Research </span>
-      </div>
-      <p>
-        The paper introduces the Differential Demographics Effect (DDE),
-        a form of online influence in which the same content can produce predictable
-        differences across demographic groups when response patterns and population
-        proportions are known.
-      </p>
-      <p>
-        The analysis highlights why this kind of influence can be difficult to detect:
-        because every group receives identical content, the resulting demographic
-        margin can remain invisible to users and hard for authorities to trace.
-      </p>
-      <a href="project%20images/EPSTEIN_et_al_2024-DDE-Differential_Demographics-WPA%20-%20Copy.pdf" class="project-link" target="_blank" rel="noopener">View Epstein et al. PDF &rarr;</a>
-    </div>
-
-    <div class="project">
-      <img src="project%20images/tennis_player_styles.png" alt="Tennis player style clusters" class="project-img" />
-      <div class="project-header">
-        <h2>Classifying Tennis Player Styles</h2>
-        <span class="project-tags">Python &middot; k-means &middot; DBSCAN &middot; Render</span>
-      </div>
-      <p>
-        An interactive web app that scrapes pro tennis match data from Tennis Abstract and
-        classifies each player's style across three dimensions: rally length, shot frequency,
-        and winner types. Players are benchmarked against tour averages in real time.
-      </p>
-      <p>
-        <strong>Rally length</strong> — players with shorter average points are labeled
-        <em>First-Strike</em> (aggressive, looks to finish early); longer points earn the
-        <em>Grinder</em> label (patient, comfortable in extended rallies).
-      </p>
-      <p>
-        <strong>Shot frequency</strong> — players are labeled <em>Likes to hit Forehand</em>,
-        <em>Likes to hit Backhand</em>, or <em>Likes to hit Groundstrokes</em> based on their
-        forehand/backhand split relative to the tour average.
-      </p>
-      <p>
-        <strong>Shot variety &amp; net play</strong> — players above the tour average in slices,
-        dropshots, or lobs earn the <em>Variety</em> tag; those who approach the net more than
-        average are labeled <em>Likes to go to net</em>.
-      </p>
-      <p class="project-finding">
-        Data sourced from the Tennis Abstract match charting project.
-      </p>
-      <a href="https://evaluating-tennis-styles.onrender.com/" class="project-link" target="_blank" rel="noopener">View app →</a>
-    </div>
-
-    <div class="project">
-      <img src="project%20images/pokemon-go-logo-wood-background-new-augmented-reality-game-lets-you-walk-real-world-to-catch-monsters-74496934.jpg" alt="Pokémon" class="project-img" />
-      <div class="project-header">
-        <h2>Pok&eacute;mon Type Prediction &amp; Analysis</h2>
-        <span class="project-tags">Python &middot; scikit-learn &middot; Tableau &middot; Kaggle</span>
-      </div>
-      <p>
-        Two complementary analyses combined into one project. The prediction model trained
-        Random Forest, Decision Tree, LDA, and KNN classifiers on 800+ Pok&eacute;mon entries
-        with 20+ attributes, achieving a ROC AUC of 0.69 and 28.2% accuracy — 5× above the
-        random baseline.
-      </p>
-      <p>
-        The type analysis introduces two scoring metrics visualized in an interactive Tableau
-        dashboard:
-      </p>
-      <p>
-        <strong>Cumulative Defense score</strong> — sum of all damage multipliers received by
-        a type combination (1 = neutral, 2 = super-effective, 4 = double super-effective,
-        0.5 = resist, 0.25 = double resist, 0 = immune). A <em>lower</em> score is better,
-        indicating more resistances and immunities.
-      </p>
-      <p>
-        <strong>Cumulative Coverage score</strong> — sum of the highest damage a type combination
-        can deal against each individual type. A <em>higher</em> score is better, meaning the
-        combination hits more types for super-effective damage.
-      </p>
-      <a href="https://public.tableau.com/views/PokemonTypeAnalysisProject/Dashboard1?:language=en-US&:display_count=n&:origin=viz_share_link" class="project-link" target="_blank" rel="noopener">View Tableau dashboard →</a>
-      <a href="project%20images/Pokemon_Type_Prediction_Model.html" class="project-link" target="_blank" rel="noopener">View prediction model →</a>
-    </div>
-
-    <div class="project">
-      <div class="project-header">
-        <h2>How Can We Measure Nadal's Dominance at Wimbledon?</h2>
-        <span class="project-tags">R &middot; Statistics &middot; Tennis</span>
-      </div>
-      <p>
-        A statistical analysis of Rafael Nadal's performance at Wimbledon, exploring what
-        metrics best capture his dominance on grass. The project examines win rates, match
-        statistics, and opponent-adjusted performance across his Wimbledon career to further analyze
-        his performance and see how his playing style has evolved.
-      </p>
-      <a href="project%20images/Tennis%20Presentation%20Poster.pdf" class="project-link" target="_blank" rel="noopener">View poster →</a>
-    </div>
-
   </main>
+
+  <dialog class="project-dialog" aria-labelledby="project-title">
+    <header class="project-toolbar">
+      <button type="button" data-close>← <span>Back to </span>overview</button>
+      <div class="project-pager" role="group" aria-label="Browse projects">
+        <button type="button" data-step="-1" aria-label="Previous project">←</button>
+        <span class="project-count"></span>
+        <button type="button" data-step="1" aria-label="Next project">→</button>
+      </div>
+      <button type="button" data-close aria-label="Close project">×</button>
+    </header>
+    <div class="project-sheet">
+      <div class="project-visual">
+        <div class="project-picture"></div>
+        <p class="project-question"></p>
+      </div>
+      <div class="project-details">
+        <p class="project-tags"></p>
+        <h2 id="project-title" aria-live="polite"></h2>
+        <div class="project-body"></div>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="footer">
     <a href="mailto:pramukhshankar28@gmail.com">email</a>

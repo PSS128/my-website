@@ -7,47 +7,45 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="is-threshold">
 
-  <!-- Atmosphere — fixed behind everything -->
-  <div class="threshold-atmosphere" aria-hidden="true">
-    <div class="threshold-haze"></div>
-    <svg class="threshold-veil" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <g fill="none" stroke="currentColor" vector-effect="non-scaling-stroke">
-        <!-- distant horizon contours -->
-        <path d="M -80 700 Q 260 672 560 686 T 1240 668 T 1720 682" stroke-width="0.6" opacity="0.55"/>
-        <path d="M -80 740 Q 320 720 640 730 T 1300 718 T 1720 728" stroke-width="0.5" opacity="0.4"/>
-        <path d="M -80 786 Q 380 776 720 784 T 1340 776 T 1720 784" stroke-width="0.5" opacity="0.28"/>
-        <!-- faint vertical hints (architectural) -->
-        <line x1="240" y1="120" x2="240" y2="900" stroke-width="0.4" opacity="0.18"/>
-        <line x1="1360" y1="160" x2="1360" y2="900" stroke-width="0.4" opacity="0.16"/>
-        <!-- distant points of illumination -->
-        <circle class="distant-light" cx="1100" cy="320" r="1.2" fill="currentColor"/>
-        <circle class="distant-light" cx="380" cy="240" r="1" fill="currentColor"/>
-        <circle class="distant-light" cx="820" cy="172" r="0.8" fill="currentColor"/>
-        <circle class="distant-light" cx="1290" cy="560" r="1" fill="currentColor"/>
-        <circle class="distant-light" cx="180" cy="480" r="0.7" fill="currentColor"/>
-      </g>
-    </svg>
-    <div class="threshold-luminance" aria-hidden="true"></div>
-    <div class="threshold-paper" aria-hidden="true"></div>
-    <div class="threshold-grain"></div>
-    <div class="threshold-scan" aria-hidden="true"></div>
-    <div class="threshold-cursor-glow"></div>
-  </div>
-
-  <!-- Edge marginalia -->
-  <span class="edge-mark edge-mark-tl" aria-hidden="true"></span>
-  <span class="edge-mark edge-mark-tr" aria-hidden="true"></span>
-  <span class="edge-mark edge-mark-bl" aria-hidden="true"></span>
-  <span class="edge-mark edge-mark-br" aria-hidden="true"></span>
-
-
   <!-- First viewport: glyph · fragment · name -->
   <main class="threshold">
+    <div class="threshold-atmosphere" aria-hidden="true">
+      <svg class="threshold-veil" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <g fill="currentColor">
+          <circle cx="122" cy="230" r="1"/>
+          <circle cx="380" cy="240" r="1.4"/>
+          <circle cx="566" cy="128" r="1"/>
+          <circle cx="703" cy="209" r="1.2"/>
+          <circle cx="862" cy="124" r="0.9"/>
+          <circle cx="975" cy="260" r="1.1"/>
+          <circle cx="1100" cy="320" r="1.6"/>
+          <circle cx="1258" cy="160" r="1"/>
+          <circle cx="1430" cy="357" r="1.2"/>
+          <circle cx="180" cy="480" r="0.8"/>
+          <circle cx="506" cy="564" r="1"/>
+          <circle cx="422" cy="716" r="1.5"/>
+          <circle cx="642" cy="788" r="0.9"/>
+          <circle cx="948" cy="710" r="1.2"/>
+          <circle cx="1204" cy="653" r="0.9"/>
+          <circle cx="1482" cy="777" r="1.4"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="0.65">
+          <path d="M -80 790 Q 260 762 560 776 T 1240 758 T 1720 772" opacity="0.32"/>
+          <path d="M -80 826 Q 320 806 640 816 T 1300 804 T 1720 814" opacity="0.23"/>
+          <path d="M -80 864 Q 380 854 720 862 T 1340 854 T 1720 862" opacity="0.15"/>
+        </g>
+      </svg>
+    </div>
+
+    <span class="edge-mark edge-mark-tl" aria-hidden="true"></span>
+    <span class="edge-mark edge-mark-tr" aria-hidden="true"></span>
+    <span class="edge-mark edge-mark-bl" aria-hidden="true"></span>
+    <span class="edge-mark edge-mark-br" aria-hidden="true"></span>
 
     <!-- Decorative ornate pen — left margin -->
     <div class="threshold-pen" aria-hidden="true">
@@ -177,7 +175,10 @@
 
     <section class="threshold-vista">
       <div class="threshold-glyph" aria-hidden="true">
-        <span class="threshold-symbol">✧</span>
+        <svg class="threshold-symbol" viewBox="0 0 64 64" fill="currentColor">
+          <path fill-rule="evenodd" d="M32 1 Q35 29 61 32 Q35 35 32 63 Q29 35 3 32 Q29 29 32 1 Z
+            M32 16 Q35 29 46 32 Q35 35 32 48 Q29 35 18 32 Q29 29 32 16 Z"/>
+        </svg>
       </div>
 
       <p class="threshold-fragment">
@@ -192,31 +193,32 @@
     </div>
   </main>
 
-  <!-- Beyond the threshold — quiet fragments and paths -->
-  <section class="reverie">
-    <ol class="reverie-fragments">
-      <li>Meaning accumulates slowly.</li>
-      <li>The world reveals itself unevenly.</li>
-    </ol>
+  <div class="daylight">
+    <section class="reverie">
+      <ol class="reverie-fragments">
+        <li>Meaning accumulates slowly.</li>
+        <li>The world reveals itself unevenly.</li>
+      </ol>
 
-    <nav class="reverie-paths" aria-label="Other pages">
-      <a href="about.html" data-soft-link>About</a>
-      <a href="projects.html" data-soft-link>Projects</a>
-      <a href="resume.html" data-soft-link>Resume</a>
-      <a href="tennis.html" data-soft-link>Tennis</a>
-      <a href="https://medium.com/@pramukhshankar28" target="_blank" rel="noopener">Writing</a>
-    </nav>
-  </section>
+      <nav class="reverie-paths" aria-label="Other pages">
+        <a href="about.html" data-soft-link>About</a>
+        <a href="projects.html" data-soft-link>Projects</a>
+        <a href="resume.html" data-soft-link>Resume</a>
+        <a href="tennis.html" data-soft-link>Tennis</a>
+        <a href="https://medium.com/@pramukhshankar28" target="_blank" rel="noopener">Writing</a>
+      </nav>
+    </section>
 
-  <footer class="threshold-footer">
-    <p class="threshold-footer-line" aria-hidden="true"></p>
-    <div class="threshold-footer-links">
-      <a href="mailto:pramukhshankar28@gmail.com">email</a>
-      <a href="https://www.linkedin.com/in/pramukh-shankar-09989121a/" target="_blank" rel="noopener">linkedin</a>
-      <a href="https://github.com/PSS128" target="_blank" rel="noopener">github</a>
-      <a href="https://medium.com/@pramukhshankar28" target="_blank" rel="noopener">medium</a>
-    </div>
-  </footer>
+    <footer class="threshold-footer">
+      <p class="threshold-footer-line" aria-hidden="true"></p>
+      <div class="threshold-footer-links">
+        <a href="mailto:pramukhshankar28@gmail.com">email</a>
+        <a href="https://www.linkedin.com/in/pramukh-shankar-09989121a/" target="_blank" rel="noopener">linkedin</a>
+        <a href="https://github.com/PSS128" target="_blank" rel="noopener">github</a>
+        <a href="https://medium.com/@pramukhshankar28" target="_blank" rel="noopener">medium</a>
+      </div>
+    </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>

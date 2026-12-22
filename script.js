@@ -168,6 +168,88 @@
 })();
 
 
+// ── Project reader ───────────────────────────────────────
+(function () {
+  const grid = document.querySelector('.project-grid');
+  if (!grid) return;
+
+  const projects = [...grid.querySelectorAll('.project')];
+  if ('ResizeObserver' in window) {
+    // Reserve the card's natural height plus a 24px gap in 4px grid rows.
+    const sizing = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        const rows = Math.ceil((entry.contentRect.height + 24) / 4);
+        entry.target.style.setProperty('--project-rows', rows);
+      }
+    });
+    projects.forEach(project => sizing.observe(project));
+    grid.classList.add('measured');
+  }
+
+  const dialog = document.querySelector('.project-dialog');
+  if (!dialog || !dialog.showModal) return;
+  const picture = dialog.querySelector('.project-picture');
+  const body = dialog.querySelector('.project-body');
+  const count = n => String(n).padStart(2, '0');
+  let current = 0;
+
+  // Reuse the visible copy and links so the two views always agree.
+  function show(index) {
+    current = (index + projects.length) % projects.length;
+    const project = projects[current];
+    const visual = project.querySelector('.project-thumb > *').cloneNode(true);
+    if (visual.tagName === 'IMG') {
+      const zoom = document.createElement('a');
+      zoom.href = visual.src;
+      zoom.target = '_blank';
+      zoom.rel = 'noopener';
+      zoom.setAttribute('aria-label', 'Open full-size image of ' + project.dataset.title);
+      zoom.append(visual);
+      picture.replaceChildren(zoom);
+    } else {
+      picture.replaceChildren(visual);
+    }
+
+    dialog.querySelector('#project-title').textContent = project.dataset.title;
+    dialog.querySelector('.project-tags').textContent = project.dataset.tags;
+    dialog.querySelector('.project-question').textContent = project.dataset.question;
+    dialog.querySelector('.project-count').textContent = count(current + 1) + ' / ' + count(projects.length);
+    body.replaceChildren(
+      project.querySelector('.project-description').cloneNode(true),
+      project.querySelector('.project-links').cloneNode(true)
+    );
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  projects.forEach((project, index) => {
+    const trigger = project.querySelector('.project-open');
+    trigger.disabled = false;
+    trigger.addEventListener('click', () => show(index));
+  });
+  dialog.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => show(current + Number(button.dataset.step)));
+  });
+  dialog.querySelectorAll('[data-close]').forEach(button => {
+    button.addEventListener('click', () => dialog.close());
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => projects[current].querySelector('.project-open').focus());
+})();
+
+
 // ── Book homepage: parallax, cursor light, page-turn ─────
 (function () {
   const book = document.querySelector('.book');
@@ -268,173 +350,46 @@
 })();
 
 
-// ── Threshold homepage: glow, reveals, soft transitions ──
+// ── Threshold homepage ───────────────────────────────────
 (function () {
   if (!document.body.classList.contains('is-threshold')) return;
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Moonlight cursor glow
-  const glow = document.querySelector('.threshold-cursor-glow');
-  if (glow && !reduceMotion) {
-    let pending = false;
-    let lastX = window.innerWidth / 2;
-    let lastY = window.innerHeight * 0.4;
-
-    function paint() {
-      glow.style.setProperty('--mx', lastX + 'px');
-      glow.style.setProperty('--my', lastY + 'px');
-      pending = false;
-    }
-
-    window.addEventListener('mousemove', (e) => {
-      lastX = e.clientX;
-      lastY = e.clientY;
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(paint);
-      }
-    }, { passive: true });
-
-    // Activate quietly, after the load reveal has settled
-    setTimeout(() => glow.classList.add('is-on'), 2400);
-
-    document.addEventListener('mouseleave', () => glow.classList.remove('is-on'));
-    document.addEventListener('mouseenter', () => glow.classList.add('is-on'));
-  }
-
-  // Reveal reverie fragments as they enter view (with a small stagger)
-  const fragments = document.querySelectorAll('.reverie-fragments li');
-  if (fragments.length) {
-    if ('IntersectionObserver' in window && !reduceMotion) {
-      const list = Array.from(fragments);
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          const idx = list.indexOf(entry.target);
-          setTimeout(() => entry.target.classList.add('is-visible'), Math.max(0, idx) * 240);
-          io.unobserve(entry.target);
-        });
-      }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
-      fragments.forEach(f => io.observe(f));
-    } else {
-      fragments.forEach(f => f.classList.add('is-visible'));
-    }
-  }
-
-  // Scroll-driven theme transition. A quick catch-up filter smooths chunky
-  // wheel/trackpad deltas without letting the colors trail behind the page.
-  (function () {
-    const root = document.body;
-    let scrollIdleTimer = 0;
-    let targetGlow = 0;
-    let targetText = 0;
-    let currentGlow = 0;
-    let currentText = 0;
-    let rafId = 0;
-    let lastFrameTime = 0;
-    let lastGlow = '';
-    let lastText = '';
-    let initialized = false;
-
-    function smootherstep(edge0, edge1, x) {
-      const u = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-      return u * u * u * (u * (u * 6 - 15) + 10);
-    }
-
-    function writeProgress() {
-      const glow = currentGlow.toFixed(4);
-      const text = currentText.toFixed(4);
-
-      if (glow !== lastGlow) {
-        root.style.setProperty('--th-scroll-glow', glow);
-        lastGlow = glow;
-      }
-      if (text !== lastText) {
-        root.style.setProperty('--th-scroll-text', text);
-        lastText = text;
-      }
-    }
-
-    function animate(now) {
-      const frameMs = lastFrameTime ? Math.min(32, now - lastFrameTime) : 16.7;
-      lastFrameTime = now;
-      const alpha = 1 - Math.pow(0.64, frameMs / 16.7);
-
-      currentGlow += (targetGlow - currentGlow) * alpha;
-      currentText += (targetText - currentText) * alpha;
-
-      const glowDelta = Math.abs(targetGlow - currentGlow);
-      const textDelta = Math.abs(targetText - currentText);
-      if (glowDelta < 0.0006) currentGlow = targetGlow;
-      if (textDelta < 0.0006) currentText = targetText;
-
-      writeProgress();
-
-      if (Math.abs(targetGlow - currentGlow) > 0.0006 ||
-          Math.abs(targetText - currentText) > 0.0006) {
-        rafId = requestAnimationFrame(animate);
-      } else {
-        rafId = 0;
-        lastFrameTime = 0;
-      }
-    }
-
-    function updateTargets() {
-      const max = Math.max(1,
-        document.documentElement.scrollHeight - window.innerHeight);
-      const cur = window.scrollY || document.documentElement.scrollTop || 0;
-      const t = Math.min(1, Math.max(0, cur / max));
-
-      targetGlow = smootherstep(0, 1, t);
-      targetText = smootherstep(0.20, 1, t);
-
-      if (!initialized) {
-        currentGlow = targetGlow;
-        currentText = targetText;
-        initialized = true;
-        writeProgress();
-        return;
-      }
-
-      if (!rafId) {
-        rafId = requestAnimationFrame(animate);
-      }
-    }
-
-    function queuePaint() {
-      root.classList.add('is-scrolling');
-      clearTimeout(scrollIdleTimer);
-      scrollIdleTimer = setTimeout(() => root.classList.remove('is-scrolling'), 220);
-      updateTargets();
-    }
-
-    window.addEventListener('scroll', queuePaint, { passive: true });
-
-    window.addEventListener('resize', queuePaint);
-    updateTargets();
-  })();
-
-  // Soft cross-fade when leaving the homepage
-  if (!reduceMotion) {
-    document.querySelectorAll('[data-soft-link]').forEach(link => {
-      link.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        if (link.target && link.target !== '_self') return;
-        e.preventDefault();
-        const href = link.getAttribute('href');
-        document.body.classList.add('is-leaving');
-        let navigated = false;
-        const go = () => {
-          if (navigated) return;
-          navigated = true;
-          window.location.href = href;
-        };
-        document.body.addEventListener('transitionend', (ev) => {
-          if (ev.propertyName === 'opacity') go();
-        }, { once: true });
-        setTimeout(go, 600);
+  // The horizon scrolls with the document. Only the two lines of prose need a reveal.
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('is-pending');
+        observer.unobserve(entry.target);
       });
     });
+    document.querySelectorAll('.reverie-fragments li').forEach(line => {
+      line.classList.add('is-pending');
+      observer.observe(line);
+    });
   }
+
+  // Fade only a regular, same-tab visit. Restore the page on Back.
+  let fade;
+  document.querySelectorAll('[data-soft-link]').forEach(link => {
+    link.addEventListener('click', e => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if ((link.target && link.target !== '_self') || reduceMotion.matches || !document.body.animate) return;
+
+      e.preventDefault();
+      if (fade) return;
+      fade = document.body.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 150, easing: 'ease-out', fill: 'forwards'
+      });
+      fade.onfinish = () => window.location.assign(link.href);
+    });
+  });
+
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted || !fade) return;
+    fade.cancel();
+    fade = null;
+  });
 })();
